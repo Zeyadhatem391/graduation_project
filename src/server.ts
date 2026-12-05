@@ -5,33 +5,25 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-const DB_URL = process.env.MONGODB_URI || "";
-const port = process.env.PORT || 3000;
+const DB_URL = process.env.MONGODB_URI;
+const PORT = Number(process.env.PORT) || 3000;
 
-let server: ReturnType<typeof app.listen>;
+if (!DB_URL) {
+  throw new Error("MONGODB_URI is not defined");
+}
 
-mongoose
-  .connect(DB_URL)
-  .then(() => {
+const startServer = async () => {
+  try {
+    await mongoose.connect(DB_URL);
     console.log("MongoDB Connected");
 
-    server = app.listen(port, () => {
-      console.log(`Server running on port ${port}`);
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`Server running on port ${PORT}`);
     });
-  })
-  .catch((err) => {
-    console.error("MongoDB Connection Error:", err);
-    process.exit(1);
-  });
-
-process.on("unhandledRejection", (err: Error) => {
-  console.error("Unhandled Rejection:", err);
-
-  if (server) {
-    server.close(() => {
-      process.exit(1);
-    });
-  } else {
+  } catch (error) {
+    console.error("Server startup error:", error);
     process.exit(1);
   }
-});
+};
+
+startServer();
