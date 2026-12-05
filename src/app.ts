@@ -2,13 +2,14 @@ import express from "express";
 import helmet from "helmet";
 import cookieParser from "cookie-parser"
 import mongoSanitize from "@exortek/express-mongo-sanitize"
-import { globaleErrorHandler } from "./src/controllers/errorController.js";
 import path from "node:path";
-import { videoRoute } from "./src/routes/videoRoute.js";
 import cors from "cors";
-import { signalRoute } from "./src/routes/signalRoute.js";
 import swaggerUi from "swagger-ui-express";
-import swaggerSpec from "./src/config/swagger.js";
+
+import { globaleErrorHandler } from "./controllers/errorController.js";
+import { videoRoute } from "./routes/videoRoute.js";
+import { signalRoute } from "./routes/signalRoute.js";
+import swaggerSpec from "./config/swagger.js";
 
 
 
